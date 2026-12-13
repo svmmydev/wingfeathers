@@ -23,6 +23,8 @@ function mapPhoto(photo: PhotoRow): BirdPhoto {
     title: photo.title ?? undefined,
     src: cardVariant?.public_url ?? largeVariant?.public_url ?? "",
     largeSrc: largeVariant?.public_url ?? cardVariant?.public_url,
+    largeWidth: largeVariant?.width ?? cardVariant?.width,
+    largeHeight: largeVariant?.height ?? cardVariant?.height,
     alt: photo.alt,
     uploadedAt: photo.uploaded_at,
     camera: photo.camera,
@@ -85,7 +87,9 @@ export async function getBirds(): Promise<Bird[]> {
           uploaded_at,
           photo_variants (
             variant_type,
-            public_url
+            public_url,
+            width,
+            height
           )
         )
       `,
@@ -129,7 +133,9 @@ export async function getBirdBySlug(slug: string): Promise<Bird | null> {
           uploaded_at,
           photo_variants (
             variant_type,
-            public_url
+            public_url,
+            width,
+            height
           )
         )
       `,
@@ -178,7 +184,9 @@ export async function getBirdById(birdId: string): Promise<Bird | null> {
           uploaded_at,
           photo_variants (
             variant_type,
-            public_url
+            public_url,
+            width,
+            height
           )
         )
       `,
@@ -222,6 +230,8 @@ function mapHomePhoto(photo: HomePhotoRow): HomePhoto {
     title: photo.title ?? undefined,
     src: cardVariant?.public_url ?? largeVariant?.public_url ?? "",
     largeSrc: largeVariant?.public_url ?? cardVariant?.public_url,
+    largeWidth: largeVariant?.width ?? cardVariant?.width,
+    largeHeight: largeVariant?.height ?? cardVariant?.height,
     alt: photo.alt,
     uploadedAt: photo.uploaded_at,
     camera: photo.camera,
@@ -253,7 +263,9 @@ export async function getHomePhotos(): Promise<HomePhoto[]> {
         ),
         photo_variants (
           variant_type,
-          public_url
+          public_url,
+          width,
+          height
         )
       `,
     )

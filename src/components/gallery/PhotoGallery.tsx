@@ -55,6 +55,7 @@ export function PhotoGallery({
   );
 
   const [slideDirection, setSlideDirection] = useState<SlideDirection>(null);
+  const [loadedPhotoId, setLoadedPhotoId] = useState<string | null>(null);
 
   const loadMoreTriggerRef = useRef<HTMLDivElement | null>(null);
 
@@ -70,6 +71,11 @@ export function PhotoGallery({
     selectedPhotoIndex === null
       ? null
       : (visiblePhotos[selectedPhotoIndex] ?? null);
+
+  const nextPhoto =
+    selectedPhotoIndex !== null && canNavigatePhotos
+      ? visiblePhotos[(selectedPhotoIndex + 1) % visiblePhotos.length]
+      : null;
 
   const selectedPhotoBirdId = selectedPhoto?.birdId ?? birdId;
 
@@ -456,6 +462,7 @@ export function PhotoGallery({
               alt={photo.alt}
               width={800}
               height={600}
+              sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
               className={`aspect-4/3 w-full object-cover transition duration-300 ${
                 isSelectionMode
                   ? selectedPhotoIds.includes(photo.id)
@@ -504,9 +511,9 @@ export function PhotoGallery({
             Cerrar
           </button>
 
-          <div className="flex w-full max-w-[100vw] flex-col items-center justify-center lg:max-w-[1600px]">
+          <div className="flex h-full w-full max-w-[100vw] flex-col items-center justify-center lg:max-w-[1600px]">
             <div
-              className="relative flex w-full touch-pan-y select-none items-center justify-center px-0 md:px-12 lg:px-14"
+              className="relative flex h-full w-full touch-pan-y select-none items-center justify-center px-0 md:px-12 lg:px-14"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
               onPointerCancel={resetPointerPosition}
@@ -526,10 +533,10 @@ export function PhotoGallery({
               )}
 
               <figure
-                className="flex w-fit min-w-0 max-w-full flex-col"
+                className="flex w-full min-w-0 max-w-full flex-col md:w-fit"
                 onClick={(event) => event.stopPropagation()}
               >
-                <div className="relative flex w-fit max-w-full items-center justify-center overflow-hidden">
+                <div className="relative flex w-fit max-w-full self-center items-center justify-center overflow-hidden">
                   <div
                     key={selectedPhoto.id}
                     className={`relative flex w-fit max-w-full items-center justify-center ${
@@ -544,16 +551,38 @@ export function PhotoGallery({
                       src={selectedPhoto.largeSrc ?? selectedPhoto.src}
                       alt={selectedPhoto.alt}
                       width={1600}
-                      height={1200}
+                      height={Math.round(
+                        (1600 * (selectedPhoto.largeHeight ?? 1200)) /
+                          (selectedPhoto.largeWidth ?? 1600),
+                      )}
                       draggable={false}
                       className={`h-auto w-auto max-w-full object-contain ${lightboxImageSizeClass}`}
                       priority
+                      onLoad={() => setLoadedPhotoId(selectedPhoto.id)}
                     />
                   </div>
+
+                  {nextPhoto && loadedPhotoId === selectedPhoto.id && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0"
+                    >
+                      <Image
+                        src={nextPhoto.largeSrc ?? nextPhoto.src}
+                        alt=""
+                        width={1600}
+                        height={Math.round(
+                          (1600 * (nextPhoto.largeHeight ?? 1200)) /
+                            (nextPhoto.largeWidth ?? 1600),
+                        )}
+                        loading="eager"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {canNavigatePhotos && (
-                  <div className="mt-4 flex w-full items-center justify-between md:hidden max-lg:landscape:hidden">
+                  <div className="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between md:hidden max-lg:landscape:hidden">
                     <button
                       type="button"
                       onClick={(event) => {
@@ -580,7 +609,7 @@ export function PhotoGallery({
                   </div>
                 )}
 
-                {shouldShowPhotoInfo && (
+                {shouldShowPhotoInfo && loadedPhotoId === selectedPhoto.id && (
                   <figcaption className="mt-4 flex w-full min-w-0 flex-col gap-4 contain-[inline-size] md:flex-row md:items-start max-lg:landscape:hidden">
                     <div className="min-w-0 text-left md:max-w-[40%] md:shrink-0">
                       {selectedBirdCommonName && (

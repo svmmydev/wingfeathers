@@ -74,6 +74,7 @@ export function BirdsGrid({ birds }: BirdsGridProps) {
                       alt={coverPhoto.alt}
                       width={400}
                       height={300}
+                      sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw"
                       className="h-full w-full object-cover"
                     />
                   ) : (

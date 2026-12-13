@@ -10,6 +10,8 @@ export type Photo = {
   birdSlug?: string;
   birdCommonName?: string;
   birdScientificName?: string;
+  largeWidth?: number;
+  largeHeight?: number;
 };
 
 export type UpdatePhotoInput = {

@@ -7,6 +7,8 @@ export type BirdPhoto = {
   title?: string;
   camera?: string;
   lens?: string;
+  largeWidth?: number;
+  largeHeight?: number;
 };
 
 export type Bird = {
@@ -37,6 +39,8 @@ export type HomePhoto = BirdPhoto & {
 export type PhotoVariantRow = {
   variant_type: "card" | "large";
   public_url: string;
+  width: number;
+  height: number;
 };
 
 export type PhotoRow = {

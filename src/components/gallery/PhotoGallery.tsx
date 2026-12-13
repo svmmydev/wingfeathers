@@ -558,6 +558,7 @@ export function PhotoGallery({
                       draggable={false}
                       className={`h-auto w-auto max-w-full object-contain ${lightboxImageSizeClass}`}
                       priority
+                      unoptimized
                       onLoad={() => setLoadedPhotoId(selectedPhoto.id)}
                     />
                   </div>
@@ -576,6 +577,7 @@ export function PhotoGallery({
                             (nextPhoto.largeWidth ?? 1600),
                         )}
                         loading="eager"
+                        unoptimized
                       />
                     </div>
                   )}

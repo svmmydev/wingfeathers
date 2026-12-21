@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ProtectedImage } from "../ProtectedImage";
 
 export function AppHeader() {
   return (
@@ -12,13 +12,16 @@ export function AppHeader() {
         </div>
 
         <div className="flex min-w-0 justify-start lg:justify-center">
-          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <Image
+          <Link
+            href="/"
+            draggable={false}
+            className="flex min-w-0 items-center gap-2 sm:gap-3"
+          >
+            <ProtectedImage
               src="/brand/wingfeathers-logo.png"
               alt="WingFeathers logo"
               width={48}
               height={49}
-              priority
               className="shrink-0"
             />
 

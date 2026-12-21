@@ -65,6 +65,7 @@ export function BirdsGrid({ birds }: BirdsGridProps) {
               <Link
                 key={bird.id}
                 href={`/birds/${bird.slug}`}
+                draggable={false}
                 className="group overflow-hidden border border-(--color-border) bg-(--color-surface) shadow-lg shadow-black/25 transition hover:border-(--color-border-accent)"
               >
                 <div className="aspect-4/3 overflow-hidden bg-(--color-background-body)">
@@ -74,8 +75,10 @@ export function BirdsGrid({ birds }: BirdsGridProps) {
                       alt={coverPhoto.alt}
                       width={400}
                       height={300}
+                      draggable={false}
+                      onContextMenu={(event) => event.preventDefault()}
                       sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full select-none [-webkit-touch-callout:none] object-cover"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center px-4 text-center text-sm italic text-(--color-text-muted)">

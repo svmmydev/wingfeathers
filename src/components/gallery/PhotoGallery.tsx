@@ -462,8 +462,10 @@ export function PhotoGallery({
               alt={photo.alt}
               width={800}
               height={600}
+              draggable={false}
+              onContextMenu={(event) => event.preventDefault()}
               sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
-              className={`aspect-4/3 w-full object-cover transition duration-300 ${
+              className={`aspect-4/3 w-full select-none [-webkit-touch-callout:none] object-cover transition duration-300 ${
                 isSelectionMode
                   ? selectedPhotoIds.includes(photo.id)
                     ? "brightness-50"
@@ -556,7 +558,8 @@ export function PhotoGallery({
                           (selectedPhoto.largeWidth ?? 1600),
                       )}
                       draggable={false}
-                      className={`h-auto w-auto max-w-full object-contain ${lightboxImageSizeClass}`}
+                      onContextMenu={(event) => event.preventDefault()}
+                      className={`h-auto w-auto select-none [-webkit-touch-callout:none] max-w-full object-contain ${lightboxImageSizeClass}`}
                       priority
                       unoptimized
                       onLoad={() => setLoadedPhotoId(selectedPhoto.id)}

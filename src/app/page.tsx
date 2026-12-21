@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProtectedImage } from "@/components/ProtectedImage";
 import { getHomePhotos } from "@/lib/birds";
 import { PhotoGallery } from "@/components/gallery/PhotoGallery";
 import { isAuthenticated } from "@/lib/auth";
@@ -33,21 +33,16 @@ export default async function HomePage() {
               fotografiadas, información biológica, comportamiento,
               alimentación, hábitat y datos de observación.
             </p>
-
-            <p>
-              El objetivo es construir una colección visual y ordenada, donde
-              cada ave tenga su propia ficha y sus imágenes asociadas.
-            </p>
           </div>
         </div>
 
         <div className="w-full max-w-xs justify-self-center overflow-hidden border-2 border-(--color-border)/60 sm:max-w-sm lg:max-w-none shadow-lg shadow-black/60">
-          <Image
+          <ProtectedImage
             src="/brand/rafael-mateos.jpeg"
             alt="Rafael Mateos"
             width={720}
             height={900}
-            priority
+            loading="eager"
             className="aspect-4/5 w-full"
           />
         </div>

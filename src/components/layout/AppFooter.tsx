@@ -36,6 +36,13 @@ export function AppFooter() {
           >
             Contacto
           </Link>
+
+          <Link
+            href="/privacy"
+            className="transition hover:text-(--color-accent)"
+          >
+            Política de privacidad
+          </Link>
         </nav>
       </div>
     </footer>

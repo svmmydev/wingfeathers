@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sendContactMessage } from "./actions";
+import Link from "next/link";
 
 type TurnstileOptions = {
   sitekey: string;
@@ -215,7 +216,17 @@ export function ContactForm() {
         </fieldset>
 
         <p className="text-xs leading-5 text-(--color-text-muted)">
-          Utilizaremos los datos proporcionados para atender tu consulta.
+          Se tratarán tus datos exclusivamente para atender tu consulta, sobre
+          la base de su interés legítimo. Se utilizan proveedores tecnológicos
+          que pueden tratar datos fuera del Espacio Económico Europeo. Puedes
+          consultar tus derechos y más información en nuestra{" "}
+          <Link
+            href="/privacy"
+            className="underline transition hover:text-(--color-accent)"
+          >
+            política de privacidad
+          </Link>
+          .
         </p>
 
         <div ref={turnstileContainer} className="overflow-x-auto" />

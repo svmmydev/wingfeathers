@@ -81,12 +81,16 @@ export function getBirdCrop(source: ImageBitmap, bird: CropRect): CropRect {
   const centerX = bird.x + bird.width / 2;
   const centerY = bird.y + bird.height / 2;
 
+  const topMargin = bird.height * 0.1;
+
+  const preferredY = Math.min(centerY - height / 2, bird.y - topMargin);
+
   const x = Math.round(
     Math.max(0, Math.min(centerX - width / 2, source.width - width)),
   );
 
   const y = Math.round(
-    Math.max(0, Math.min(centerY - height / 2, source.height - height)),
+    Math.max(0, Math.min(preferredY, source.height - height)),
   );
 
   return { x, y, width, height };

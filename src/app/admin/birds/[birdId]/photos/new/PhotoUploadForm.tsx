@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ChangeEvent, SubmitEventHandler } from "react";
 import { useEffect, useRef, useState } from "react";
+import { detectBird, getBirdCrop, type CropRect } from "@/lib/birdDetection";
 
 import {
   MAX_PHOTOS_PER_BIRD,
@@ -310,7 +311,17 @@ export const PhotoUploadForm = ({
         let large: WebpVariant;
 
         try {
-          card = await createWebpVariant(bitmap, 1200, 0.82);
+          const bird = await detectBird(bitmap);
+
+          if (!bird) {
+            throw new Error(
+              `No se ha podido detectar el ave en ${photo.file.name}.`,
+            );
+          }
+
+          const crop = getBirdCrop(bitmap, bird);
+
+          card = await createWebpVariant(bitmap, 1200, 0.82, crop);
           large = await createWebpVariant(bitmap, 2400, 0.95);
         } finally {
           bitmap.close();
@@ -776,11 +787,15 @@ async function createWebpVariant(
   source: ImageBitmap,
   maxSize: number,
   quality: number,
+  crop?: CropRect,
 ): Promise<WebpVariant> {
-  const scale = Math.min(1, maxSize / Math.max(source.width, source.height));
+  const sourceWidth = crop?.width ?? source.width;
+  const sourceHeight = crop?.height ?? source.height;
 
-  const width = Math.round(source.width * scale);
-  const height = Math.round(source.height * scale);
+  const scale = Math.min(1, maxSize / Math.max(sourceWidth, sourceHeight));
+
+  const width = Math.round(sourceWidth * scale);
+  const height = Math.round(sourceHeight * scale);
 
   const canvas = document.createElement("canvas");
 
@@ -793,7 +808,17 @@ async function createWebpVariant(
     throw new Error("No se ha podido crear el contexto del canvas.");
   }
 
-  context.drawImage(source, 0, 0, width, height);
+  context.drawImage(
+    source,
+    crop?.x ?? 0,
+    crop?.y ?? 0,
+    sourceWidth,
+    sourceHeight,
+    0,
+    0,
+    width,
+    height,
+  );
 
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob(resolve, "image/webp", quality);

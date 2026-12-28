@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createSlug } from "@/lib/slug";
 import { deleteBirdPhotos } from "@/app/admin/birds/[birdId]/photos/actions";
+import { normalizeText, normalizeDescription } from "@/lib/normalize-text";
 
 function getFormValue(formData: FormData, fieldName: string): string {
   return String(formData.get(fieldName) ?? "").trim();
@@ -25,18 +26,20 @@ export async function updateBird(formData: FormData): Promise<void> {
     redirect("/birds");
   }
 
-  const commonName = getFormValue(formData, "commonName");
+  const commonName = normalizeText(getFormValue(formData, "commonName"));
   const slug = createSlug(commonName);
-  const scientificName = getFormValue(formData, "scientificName");
-  const family = getFormValue(formData, "family");
-  const geography = getFormValue(formData, "geography");
-  const description = getFormValue(formData, "description");
-  const habitat = getFormValue(formData, "habitat");
-  const feeding = getFormValue(formData, "feeding");
-  const behavior = getFormValue(formData, "behavior");
-  const breeding = getFormValue(formData, "breeding");
-  const size = getFormValue(formData, "size");
-  const wingspan = getFormValue(formData, "wingspan");
+  const scientificName = normalizeText(
+    getFormValue(formData, "scientificName"),
+  );
+  const family = normalizeText(getFormValue(formData, "family"));
+  const geography = normalizeText(getFormValue(formData, "geography"));
+  const description = normalizeDescription(
+    getFormValue(formData, "description"),
+  );
+  const habitat = normalizeText(getFormValue(formData, "habitat"));
+  const feeding = normalizeText(getFormValue(formData, "feeding"));
+  const breeding = normalizeText(getFormValue(formData, "breeding"));
+  const size = normalizeText(getFormValue(formData, "size"));
   const isNative = formData.get("isNative") === "on";
 
   if (!commonName || !scientificName || !family) {
@@ -75,10 +78,8 @@ export async function updateBird(formData: FormData): Promise<void> {
       description,
       habitat,
       feeding,
-      behavior,
       breeding,
       size,
-      wingspan,
     })
     .eq("id", birdId)
     .select("slug")

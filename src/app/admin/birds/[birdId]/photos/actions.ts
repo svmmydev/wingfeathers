@@ -6,6 +6,7 @@ import { deleteFromR2 } from "@/lib/r2";
 import { createClient } from "@/lib/supabase/server";
 import { PHOTO_FIELD_LIMITS } from "@/lib/constants";
 import { UpdatePhotoInput } from "@/types/photo";
+import { normalizeText } from "@/lib/normalize-text";
 
 export async function deleteBirdPhotos(birdId: string, photoIds: string[]) {
   const supabase = await createClient();
@@ -100,18 +101,12 @@ export async function updatePhoto(input: UpdatePhotoInput) {
     return { error: "El ave no existe." };
   }
 
-  const title = input.title.trim();
-  const alt = input.alt.trim();
+  const title = normalizeText(input.title);
   const camera = input.camera.trim();
   const lens = input.lens.trim();
 
-  if (!alt) {
-    return { error: "El texto alternativo es obligatorio." };
-  }
-
   if (
     title.length > PHOTO_FIELD_LIMITS.title ||
-    alt.length > PHOTO_FIELD_LIMITS.alt ||
     camera.length > PHOTO_FIELD_LIMITS.camera ||
     lens.length > PHOTO_FIELD_LIMITS.lens
   ) {
@@ -124,7 +119,6 @@ export async function updatePhoto(input: UpdatePhotoInput) {
     .from("photos")
     .update({
       title: title || null,
-      alt,
       camera,
       lens,
     })

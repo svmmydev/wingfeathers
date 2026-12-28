@@ -11,7 +11,6 @@ create table birds (
   description text not null default '',
   habitat text not null default '',
   feeding text not null default '',
-  behavior text not null default '',
   breeding text not null default '',
   size text not null default '',
   created_at timestamptz not null default now(),

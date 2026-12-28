@@ -18,7 +18,6 @@ export type UpdatePhotoInput = {
   birdId: string;
   photoId: string;
   title: string;
-  alt: string;
   camera: string;
   lens: string;
 };

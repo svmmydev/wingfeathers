@@ -7,11 +7,11 @@ import { getBirdById } from "@/lib/birds";
 import { deleteFromR2, getR2PublicUrl } from "@/lib/r2";
 import { createClient } from "@/lib/supabase/server";
 import { MAX_PHOTOS_PER_BIRD, PHOTO_FIELD_LIMITS } from "@/lib/constants";
+import { normalizeText } from "@/lib/normalize-text";
 
 type SaveUploadedPhotoInput = {
   birdId: string;
   photoId: string;
-  alt: string;
   title: string;
   camera: string;
   lens: string;
@@ -95,9 +95,11 @@ export async function saveUploadedPhoto(input: SaveUploadedPhotoInput) {
   const cardKey = `birds/${input.birdId}/${input.photoId}/card.webp`;
 
   const largeKey = `birds/${input.birdId}/${input.photoId}/large.webp`;
-
-  const alt = input.alt.trim();
-  const title = input.title.trim();
+  const title = normalizeText(input.title);
+  const alt = (title ? `${bird.commonName}: ${title}` : bird.commonName).slice(
+    0,
+    PHOTO_FIELD_LIMITS.alt,
+  );
   const camera = input.camera.trim();
   const lens = input.lens.trim();
 
@@ -121,9 +123,9 @@ export async function saveUploadedPhoto(input: SaveUploadedPhotoInput) {
     id: input.photoId,
     bird_id: input.birdId,
     alt,
-    title: input.title.trim() || null,
-    camera: input.camera.trim(),
-    lens: input.lens.trim(),
+    title: title || null,
+    camera,
+    lens,
   });
 
   if (photoError) {

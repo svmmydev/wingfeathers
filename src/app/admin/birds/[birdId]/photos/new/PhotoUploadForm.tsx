@@ -29,7 +29,6 @@ type PhotoItem = {
   id: string;
   file: File;
   previewUrl: string;
-  alt: string;
   title: string;
   camera: string;
   lens: string;
@@ -130,7 +129,6 @@ export const PhotoUploadForm = ({
         id: crypto.randomUUID(),
         file: selectedFile,
         previewUrl,
-        alt: "",
         title: "",
         camera: commonCamera,
         lens: commonLens,
@@ -156,17 +154,13 @@ export const PhotoUploadForm = ({
     }
   }
 
-  function updatePhotoText(
-    photoId: string,
-    field: "alt" | "title",
-    value: string,
-  ) {
+  function updatePhotoTitle(photoId: string, value: string) {
     setPhotos((currentPhotos) =>
       currentPhotos.map((photo) =>
         photo.id === photoId
           ? {
               ...photo,
-              [field]: value,
+              title: value,
             }
           : photo,
       ),
@@ -284,13 +278,6 @@ export const PhotoUploadForm = ({
       return;
     }
 
-    const hasMissingAlt = photos.some((photo) => !photo.alt.trim());
-
-    if (hasMissingAlt) {
-      setError("Todas las fotografías deben tener texto alternativo.");
-      return;
-    }
-
     setError(null);
     setIsUploading(true);
 
@@ -352,7 +339,6 @@ export const PhotoUploadForm = ({
         await saveUploadedPhoto({
           birdId,
           photoId: upload.photoId,
-          alt: photo.alt.trim(),
           title: photo.title.trim(),
           camera: photo.camera.trim(),
           lens: photo.lens.trim(),
@@ -551,29 +537,13 @@ export const PhotoUploadForm = ({
                 disabled={isUploading}
                 placeholder="Calamón común en la marisma.."
                 onChange={(event) =>
-                  updatePhotoText(photos[0].id, "title", event.target.value)
+                  updatePhotoTitle(photos[0].id, event.target.value)
                 }
                 className={inputClassName}
               />
               <span className="mt-1 block text-right text-xs font-normal text-(--color-text-muted)">
                 {photos[0].title.length} / {PHOTO_FIELD_LIMITS.title}
               </span>
-            </label>
-
-            <label className={labelClassName}>
-              Texto alternativo
-              <input
-                type="text"
-                value={photos[0].alt}
-                maxLength={PHOTO_FIELD_LIMITS.alt}
-                required
-                disabled={isUploading}
-                placeholder="Calamón común caminando entre vegetación.."
-                onChange={(event) =>
-                  updatePhotoText(photos[0].id, "alt", event.target.value)
-                }
-                className={inputClassName}
-              />
             </label>
 
             <label className={labelClassName}>
@@ -648,22 +618,6 @@ export const PhotoUploadForm = ({
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className={labelClassName}>
-                    Texto alternativo
-                    <input
-                      type="text"
-                      value={photo.alt}
-                      maxLength={PHOTO_FIELD_LIMITS.alt}
-                      required
-                      disabled={isUploading}
-                      placeholder="Calamón común caminando entre vegetación.."
-                      onChange={(event) =>
-                        updatePhotoText(photo.id, "alt", event.target.value)
-                      }
-                      className={inputClassName}
-                    />
-                  </label>
-
-                  <label className={labelClassName}>
                     Título
                     <input
                       type="text"
@@ -672,7 +626,7 @@ export const PhotoUploadForm = ({
                       disabled={isUploading}
                       placeholder="Calamón común en la marisma.."
                       onChange={(event) =>
-                        updatePhotoText(photo.id, "title", event.target.value)
+                        updatePhotoTitle(photo.id, event.target.value)
                       }
                       className={inputClassName}
                     />

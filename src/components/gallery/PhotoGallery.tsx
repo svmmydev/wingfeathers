@@ -112,7 +112,6 @@ export function PhotoGallery({
 
   const [editPhoto, setEditPhoto] = useState({
     title: "",
-    alt: "",
     camera: "",
     lens: "",
   });
@@ -180,7 +179,6 @@ export function PhotoGallery({
 
     setEditPhoto({
       title: selectedPhoto.title ?? "",
-      alt: selectedPhoto.alt,
       camera: selectedPhoto.camera ?? "",
       lens: selectedPhoto.lens ?? "",
     });
@@ -798,7 +796,6 @@ export function PhotoGallery({
             {(
               [
                 { key: "title", label: "Título" },
-                { key: "alt", label: "Texto alternativo *" },
                 { key: "camera", label: "Cámara" },
                 { key: "lens", label: "Objetivo" },
               ] as const
@@ -813,7 +810,6 @@ export function PhotoGallery({
                   type="text"
                   value={editPhoto[key]}
                   maxLength={PHOTO_FIELD_LIMITS[key]}
-                  required={key === "alt"}
                   disabled={isSavingPhoto}
                   onChange={(event) =>
                     setEditPhoto((current) => ({

@@ -22,10 +22,8 @@ export type Bird = {
   description: string;
   habitat: string;
   feeding: string;
-  behavior: string;
   breeding: string;
   size: string;
-  wingspan: string;
   photos: BirdPhoto[];
 };
 

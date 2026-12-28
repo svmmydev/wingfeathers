@@ -104,20 +104,15 @@ export default async function BirdDetailPage({ params }: BirdDetailPageProps) {
         </h2>
 
         <dl className="mt-5 space-y-5 text-sm leading-6">
-          <div>
-            <dt className="font-semibold text-(--color-text)">Familia</dt>
-            <dd className="mt-1 text-(--color-text-muted)">{bird.family}</dd>
-          </div>
           <div className="grid grid-cols-2 gap-6">
+            <div>
+              <dt className="font-semibold text-(--color-text)">Familia</dt>
+              <dd className="mt-1 text-(--color-text-muted)">{bird.family}</dd>
+            </div>
+
             <div>
               <dt className="font-semibold text-(--color-text)">Tamaño</dt>
               <dd className="mt-1 text-(--color-text-muted)">{bird.size}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-(--color-text)">Envergadura</dt>
-              <dd className="mt-1 text-(--color-text-muted)">
-                {bird.wingspan}
-              </dd>
             </div>
           </div>
 
@@ -132,15 +127,6 @@ export default async function BirdDetailPage({ params }: BirdDetailPageProps) {
             <dt className="font-semibold text-(--color-text)">Alimentación</dt>
             <dd className="mt-1 text-(--color-text-muted)">
               {bird.feeding ? bird.feeding : "N/A"}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="font-semibold text-(--color-text)">
-              Comportamiento
-            </dt>
-            <dd className="mt-1 text-(--color-text-muted)">
-              {bird.behavior ? bird.behavior : "N/A"}
             </dd>
           </div>
 

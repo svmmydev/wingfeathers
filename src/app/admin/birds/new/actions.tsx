@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSlug } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
+import { normalizeText, normalizeDescription } from "@/lib/normalize-text";
 
 function getFormValue(formData: FormData, fieldName: string): string {
   return String(formData.get(fieldName) ?? "").trim();
@@ -16,16 +17,19 @@ function redirectToNewWithError(message: string): never {
 }
 
 export async function createBird(formData: FormData): Promise<void> {
-  const commonName = getFormValue(formData, "commonName");
-  const scientificName = getFormValue(formData, "scientificName");
-  const family = getFormValue(formData, "family");
-  const size = getFormValue(formData, "size");
-  const description = getFormValue(formData, "description");
-  const habitat = getFormValue(formData, "habitat");
-  const feeding = getFormValue(formData, "feeding");
-  const behavior = getFormValue(formData, "behavior");
-  const geography = getFormValue(formData, "geography");
-  const breeding = getFormValue(formData, "breeding");
+  const commonName = normalizeText(getFormValue(formData, "commonName"));
+  const scientificName = normalizeText(
+    getFormValue(formData, "scientificName"),
+  );
+  const family = normalizeText(getFormValue(formData, "family"));
+  const size = normalizeText(getFormValue(formData, "size"));
+  const description = normalizeDescription(
+    getFormValue(formData, "description"),
+  );
+  const habitat = normalizeText(getFormValue(formData, "habitat"));
+  const feeding = normalizeText(getFormValue(formData, "feeding"));
+  const geography = normalizeText(getFormValue(formData, "geography"));
+  const breeding = normalizeText(getFormValue(formData, "breeding"));
   const isNative = formData.get("isNative") === "on";
 
   if (!commonName || !scientificName || !family) {
@@ -64,7 +68,6 @@ export async function createBird(formData: FormData): Promise<void> {
       description,
       habitat,
       feeding,
-      behavior,
       breeding,
       size,
     })

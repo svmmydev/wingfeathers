@@ -86,29 +86,16 @@ export default async function NewBirdPage({ searchParams }: NewBirdPageProps) {
             />
           </label>
 
-          <div className="grid grid-cols-2 gap-4">
-            <label className={labelClassName}>
-              Tamaño
-              <input
-                type="text"
-                name="size"
-                placeholder="45-50 cm.."
-                required
-                className={inputClassName}
-              />
-            </label>
-
-            <label className={labelClassName}>
-              Envergadura
-              <input
-                type="text"
-                name="wingspan"
-                placeholder="90-110 cm.."
-                required
-                className={inputClassName}
-              />
-            </label>
-          </div>
+          <label className={labelClassName}>
+            Tamaño
+            <input
+              type="text"
+              name="size"
+              placeholder="45-50 cm.."
+              required
+              className={inputClassName}
+            />
+          </label>
         </div>
 
         <label className="flex justify-center cursor-pointer gap-3 text-sm font-medium text-(--color-text)">
@@ -156,15 +143,6 @@ export default async function NewBirdPage({ searchParams }: NewBirdPageProps) {
             <textarea
               name="feeding"
               placeholder="Se alimenta principalmente de brotes, tallos, semillas y vegetación acuática, aunque puede consumir pequeños invertebrados.."
-              className={textareaClassName}
-            />
-          </label>
-
-          <label className={labelClassName}>
-            Comportamiento
-            <textarea
-              name="behavior"
-              placeholder="Es un ave visible en bordes de carrizal y zonas abiertas de humedal. Camina entre la vegetación y puede mostrarse territorial.."
               className={textareaClassName}
             />
           </label>

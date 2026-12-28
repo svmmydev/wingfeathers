@@ -44,10 +44,8 @@ function mapBird(bird: BirdRow): Bird {
     description: bird.description,
     habitat: bird.habitat,
     feeding: bird.feeding,
-    behavior: bird.behavior,
     breeding: bird.breeding,
     size: bird.size,
-    wingspan: bird.wingspan,
     photos: bird.photos.map(mapPhoto).sort((firstPhoto, secondPhoto) => {
       return (
         new Date(secondPhoto.uploadedAt).getTime() -
@@ -74,10 +72,8 @@ export async function getBirds(): Promise<Bird[]> {
         description,
         habitat,
         feeding,
-        behavior,
         breeding,
         size,
-        wingspan,
         photos (
           id,
           title,
@@ -120,10 +116,8 @@ export async function getBirdBySlug(slug: string): Promise<Bird | null> {
         description,
         habitat,
         feeding,
-        behavior,
         breeding,
         size,
-        wingspan,
         photos (
           id,
           title,
@@ -171,10 +165,8 @@ export async function getBirdById(birdId: string): Promise<Bird | null> {
         description,
         habitat,
         feeding,
-        behavior,
         breeding,
         size,
-        wingspan,
         photos (
           id,
           title,

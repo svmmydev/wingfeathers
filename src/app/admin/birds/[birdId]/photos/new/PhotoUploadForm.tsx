@@ -311,15 +311,12 @@ export const PhotoUploadForm = ({
         let large: WebpVariant;
 
         try {
-          const bird = await detectBird(bitmap);
+          const bird = await detectBird(bitmap).catch((error) => {
+            console.warn("Error durante la detección del ave:", error);
+            return null;
+          });
 
-          if (!bird) {
-            throw new Error(
-              `No se ha podido detectar el ave en ${photo.file.name}.`,
-            );
-          }
-
-          const crop = getBirdCrop(bitmap, bird);
+          const crop = bird ? getBirdCrop(bitmap, bird) : undefined;
 
           card = await createWebpVariant(bitmap, 1200, 0.82, crop);
           large = await createWebpVariant(bitmap, 2400, 0.95);
